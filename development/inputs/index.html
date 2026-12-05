@@ -47,6 +47,10 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="./">Inputs</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#spike-in-irt-calibration">Spike-in iRT calibration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#parameters">Parameters</a>
+    </li>
     </ul>
                 </li>
               </ul>
@@ -86,7 +90,7 @@
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Inputs</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/blob/4e9b3b93f2763980df342b649ef0725b7228f88e/README.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/blob/b641b9391897ccba8c7f77e20f382f9f9f78301d/README.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -108,6 +112,33 @@ sample-a,/data/sample-a_ProtLoom.idXML
 <p>For offline fractionation, use the same <code>fraction_id</code> for the corresponding fraction across biological samples and set <code>fractionated = true</code>. EasyPQP pools only runs with the same <code>fraction_id</code> when building each intermediate library. The published TSV retains separate fragment rows when a precursor is observed in multiple fractions. With <code>fractionated = false</code>, all samples are pooled into one library and the published TSV is an unchanged copy of EasyPQP's output, with no extra column.</p>
 <p>The <code>psm_tsv</code> and <code>peptide_tsv</code> parameters point to the cohort-level EasyPQP reports exported by <code>pipeline-validate-ProteomicPSM</code>. The required TSV columns are <code>Spectrum</code>, <code>Spectrum File</code>, <code>Peptide</code> for the PSM report and <code>Peptide</code>, <code>Gene</code>, <code>Protein ID</code> for the peptide report. Spectrum file names must match the mzML basenames in the mzML CSV.</p>
 <p>Set <code>idxml_score_type</code> to the exact primary score type or PeptideHit metadata key containing the desired score. Set <code>easypqp_score_type</code> to its meaning, exactly <code>PEP</code> or <code>q-value</code>. The pipeline first uses the primary score when its type matches; otherwise it reads the named hit metadata. It requires a finite score from 0 to 1 for every hit and writes a temporary EasyPQP-compatible idXML without changing the source. The defaults select the <code>ProtLoom PEP</code> primary score and label it <code>PEP</code>. If the input keeps a different primary score, set <code>idxml_score_type = 'protloom_pep'</code> to read ProtLoom's hit metadata instead. The input's <code>higher_score_better</code> value is preserved; because PEP and q-value are lower-is-better, an input marked higher-is-better is rejected rather than silently changed. Do not label a q-value as PEP: EasyPQP accepts <code>q-value</code>, but its idXML parser sets the separate PEP field to zero in that case.</p>
+<h3 id="spike-in-irt-calibration">Spike-in iRT calibration</h3>
+<p>Set <code>rt_reference = '/path/to/kit-irt-reference.tsv'</code> to calibrate library retention times to the kit's assigned iRT scale. The pipeline supplies the same reference to every EasyPQP library task. Omit <code>rt_reference</code> to align to an EasyPQP-selected reference run.</p>
+<p>The reference must be tab-separated with the following columns. Use one row per modified peptide and precursor charge pair.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modified_peptide</code></td>
+<td>Peptide sequence in EasyPQP's notation, including any modifications.</td>
+</tr>
+<tr>
+<td><code>precursor_charge</code></td>
+<td>Positive integer charge of the kit precursor.</td>
+</tr>
+<tr>
+<td><code>irt</code></td>
+<td>Numeric iRT value assigned by the kit, which may be negative.</td>
+</tr>
+</tbody>
+</table>
+<p>Include the kit peptide sequences in the upstream search database so the search can identify them. EasyPQP matches the reference by modified peptide sequence and precursor charge. For each mzML run, calibrant PSMs must be present in the idXML and pass the cohort PSM and peptide filters before EasyPQP can use them for alignment.</p>
+<h3 id="parameters">Parameters</h3>
 <table>
 <thead>
 <tr>
@@ -156,6 +187,11 @@ sample-a,/data/sample-a_ProtLoom.idXML
 <td><code>peptide_tsv</code></td>
 <td>Yes</td>
 <td>Cohort-level accepted peptide and protein report.</td>
+</tr>
+<tr>
+<td><code>rt_reference</code></td>
+<td>No</td>
+<td>Spike-in kit reference TSV for EasyPQP retention time calibration.</td>
 </tr>
 <tr>
 <td><code>output_dir</code></td>

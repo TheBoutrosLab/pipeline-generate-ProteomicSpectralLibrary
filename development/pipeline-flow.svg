@@ -138,6 +138,13 @@
         <g transform="matrix(1,0,0,1,1148.5,488)">
             <text x="-48.414px" y="0px" style="font-family:'Helvetica';font-size:13px;fill:rgb(82,103,125);">all runs collected</text>
         </g>
+        <g id="irt-reference">
+            <path d="M680,439H725V526H761" fill="none" stroke="rgb(112,131,153)" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <path d="M758.75,517.562L770,526L758.75,534.438Z" fill="rgb(112,131,153)"/>
+            <rect x="395" y="402" width="285" height="74" rx="16" fill="rgb(234,243,255)" stroke="rgb(90,130,183)" stroke-width="2"/>
+            <text x="537.5" y="433" text-anchor="middle" font-family="Helvetica" font-size="18" fill="rgb(24,48,71)">Spike-in iRT reference</text>
+            <text x="537.5" y="458" text-anchor="middle" font-family="Helvetica" font-size="13" fill="rgb(82,103,125)">rt_reference TSV · optional</text>
+        </g>
         <path d="M680,521L680,567C680,575.831 672.831,583 664,583L411,583C402.169,583 395,575.831 395,567L395,521C395,512.169 402.169,505 411,505L664,505C672.831,505 680,512.169 680,521Z" style="fill:rgb(234,243,255);stroke:rgb(90,130,183);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;"/>
         <g transform="matrix(1,0,0,1,537.5,543)">
             <text x="-57.524px" y="0px" style="font-family:'Helvetica';font-size:18px;fill:rgb(24,48,71);">Cohort reports</text>
