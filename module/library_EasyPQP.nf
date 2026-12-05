@@ -14,6 +14,7 @@ process library_EasyPQP {
         tuple val(dataset_id), val(fraction_id), path(psm_pickles), path(peak_pickles)
         path(psm_tsv)
         path(peptide_tsv)
+        path(rt_reference, stageAs: 'rt-reference.tsv')
 
     output:
         tuple val(fraction_id), path("${dataset_id}_${fraction_id}_library.tsv"), emit: library
@@ -21,6 +22,7 @@ process library_EasyPQP {
         path('easypqp_*_report.pdf'), optional: true, emit: reports
 
     script:
+        def rtReferenceArg = rt_reference ? '--rt_reference "rt-reference.tsv"' : ''
         def convertedFiles = [psm_pickles, peak_pickles]
             .collectMany { it instanceof List ? it : [it] }
             .collect { "\"${it}\"" }.join(' ')
@@ -30,6 +32,7 @@ process library_EasyPQP {
             --out "${dataset_id}_${fraction_id}_library.tsv" \\
             --psmtsv "${psm_tsv}" \\
             --peptidetsv "${peptide_tsv}" \\
+            ${rtReferenceArg} \\
             ${convertedFiles}
         """
 }

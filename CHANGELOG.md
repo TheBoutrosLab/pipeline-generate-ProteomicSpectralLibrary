@@ -4,6 +4,10 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 
 ## [Unreleased]
 
+### Added
+
+- Accept an optional spike-in iRT reference for EasyPQP library generation.
+
 ## [1.1.1] - 2026-11-20
 
 ### Changed

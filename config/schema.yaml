@@ -36,6 +36,11 @@ peptide_tsv:
   mode: 'r'
   required: true
   help: 'Cohort-level EasyPQP peptide.tsv report'
+rt_reference:
+  type: 'Path'
+  mode: 'r'
+  required: false
+  help: 'Optional EasyPQP iRT reference TSV with modified_peptide, precursor_charge, and irt columns'
 output_dir:
   type: 'Path'
   mode: 'w'

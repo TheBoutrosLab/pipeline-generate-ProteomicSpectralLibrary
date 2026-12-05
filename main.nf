@@ -195,7 +195,8 @@ workflow {
         }
     }
 
-    library_EasyPQP(convertedByFraction, file(params.psm_tsv), file(params.peptide_tsv))
+    rtReference = params.containsKey('rt_reference') ? file(params.rt_reference, checkIfExists: true) : []
+    library_EasyPQP(convertedByFraction, file(params.psm_tsv), file(params.peptide_tsv), rtReference)
 
     fractionLibraries = library_EasyPQP.out.library
         .collect(flat: false)

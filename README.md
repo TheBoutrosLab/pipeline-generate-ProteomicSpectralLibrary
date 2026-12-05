@@ -39,6 +39,22 @@ The `psm_tsv` and `peptide_tsv` parameters point to the cohort-level EasyPQP rep
 
 Set `idxml_score_type` to the exact primary score type or PeptideHit metadata key containing the desired score. Set `easypqp_score_type` to its meaning, exactly `PEP` or `q-value`. The pipeline first uses the primary score when its type matches; otherwise it reads the named hit metadata. It requires a finite score from 0 to 1 for every hit and writes a temporary EasyPQP-compatible idXML without changing the source. The defaults select the `ProtLoom PEP` primary score and label it `PEP`. If the input keeps a different primary score, set `idxml_score_type = 'protloom_pep'` to read ProtLoom's hit metadata instead. The input's `higher_score_better` value is preserved; because PEP and q-value are lower-is-better, an input marked higher-is-better is rejected rather than silently changed. Do not label a q-value as PEP: EasyPQP accepts `q-value`, but its idXML parser sets the separate PEP field to zero in that case.
 
+### Spike-in iRT calibration
+
+Set `rt_reference = '/path/to/kit-irt-reference.tsv'` to calibrate library retention times to the kit's assigned iRT scale. The pipeline supplies the same reference to every EasyPQP library task. Omit `rt_reference` to align to an EasyPQP-selected reference run.
+
+The reference must be tab-separated with the following columns. Use one row per modified peptide and precursor charge pair.
+
+| Column | Value |
+| --- | --- |
+| `modified_peptide` | Peptide sequence in EasyPQP's notation, including any modifications. |
+| `precursor_charge` | Positive integer charge of the kit precursor. |
+| `irt` | Numeric iRT value assigned by the kit, which may be negative. |
+
+Include the kit peptide sequences in the upstream search database so the search can identify them. EasyPQP matches the reference by modified peptide sequence and precursor charge. For each mzML run, calibrant PSMs must be present in the idXML and pass the cohort PSM and peptide filters before EasyPQP can use them for alignment.
+
+### Parameters
+
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `dataset_id` | Yes | Safe cohort name for the output directory and library filename. |
@@ -49,6 +65,7 @@ Set `idxml_score_type` to the exact primary score type or PeptideHit metadata ke
 | `easypqp_score_type` | No | Meaning of the selected score: `PEP` or `q-value`; default `PEP`. |
 | `psm_tsv` | Yes | Cohort-level accepted PSM report. |
 | `peptide_tsv` | Yes | Cohort-level accepted peptide and protein report. |
+| `rt_reference` | No | Spike-in kit reference TSV for EasyPQP retention time calibration. |
 | `output_dir` | Yes | Root output directory. |
 | `save_intermediate_files` | No | Publish per-run pickle files; default `false`. |
 | `work_dir` | No | Nextflow work directory. Use scratch space for large mzML runs. |
