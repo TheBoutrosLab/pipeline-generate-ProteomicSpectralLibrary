@@ -4,6 +4,8 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-14
+
 ### Changed
 
 - Select the EasyPQP retention-time alignment smoothing fraction by cross-validation.
@@ -58,4 +60,5 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 [1.1.0]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.0.2...v1.1.0
 [1.1.1]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.1.0...v1.1.1
 [1.2.0]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.1.1...v1.2.0
-[unreleased]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.0...HEAD
+[1.2.1]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.0...v1.2.1
+[unreleased]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.1...HEAD
