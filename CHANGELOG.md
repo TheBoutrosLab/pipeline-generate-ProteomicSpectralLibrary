@@ -4,6 +4,11 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 
 ## [Unreleased]
 
+### Changed
+
+- Select the EasyPQP retention-time alignment smoothing fraction by cross-validation.
+- Replace the Slurm-only test script with a Python NFTest runner for local Docker, BLARC and Pines.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
