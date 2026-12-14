@@ -102,7 +102,11 @@ Results are written under `<output_dir>/generate-ProteomicSpectralLibrary-<versi
 
 ## Testing
 
-The [nf-test integration case](test/README.md) is configured for Slurm and exercises the unfractionated route. Copy `.env-template` to `.env` and set `TEST_DATA_DIR` before running it.
+The [EasyPQP integration test](test/README.md) builds a library from two E. coli samples with three fractions each. Copy `.env-template` to `.env` and set `TEST_DATA_DIR`, `NFT_CLUSTER` and `NFT_RUN_ROOT` for your environment.
+
+```bash
+python3 test/run-nftest.py test-integration-EasyPQP
+```
 
 ## References and discussions
 

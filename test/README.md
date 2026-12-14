@@ -1,13 +1,37 @@
-# Integration test
+# EasyPQP integration test
 
-Copy `.env-template` to `.env` at the repository root and set `TEST_DATA_DIR` to the matching E. coli fixtures. The two CSVs may contain `$TEST_DATA_DIR` or `${TEST_DATA_DIR}` in their file paths; nf-test expands those references into temporary copies before running the pipeline. The configured NFTest case uses `fractionated = false` and exercises the established single-library route.
+`test-integration-EasyPQP` uses two E. coli DIA samples, each with three mzML
+fractions and one merged idXML. The pipeline builds a library for each fraction
+using the cohort PSM and peptide reports, then combines the libraries into one TSV.
 
-Inside a Slurm job, run this command from the repository root:
+Install UCLA NFTest, PyYAML and python-dotenv in the same Python environment.
+Run from the repository root. Copy `.env-template` to `.env` and set `TEST_DATA_DIR`
+to the absolute path of the directory containing `ecoli_dia/`. The test expands
+the CSV paths into temporary copies under the Nextflow work directory.
+
+| `NFT_CLUSTER` | Runtime | Run root |
+| --- | --- | --- |
+| Empty or unset | Docker | `$NFT_RUN_ROOT` |
+| `boutroslab_aws` (BLARC) | Docker in an active Slurm job | `$NFT_RUN_ROOT/$SLURM_JOB_ID` |
+| `pines` | Apptainer | `$NFT_RUN_ROOT` |
+
+Set `NFT_RUN_ROOT` to a writable directory. Relative paths resolve from the
+repository root, which is also the default. Set it to `/scratch` on BLARC to
+use job-specific scratch storage. On Pines, the runner selects the Apptainer
+profile in a temporary copy of `nftest.yml`.
 
 ```bash
-bash test/run-nftest.sh test-integration-EasyPQP
+python3 test/run-nftest.py test-integration-EasyPQP
 ```
 
-The runner writes temporary files and outputs under `/scratch/$SLURM_JOB_ID/test-integration-EasyPQP`. The case uses the pipeline's default EasyPQP container and publishes the per-run pickles for inspection.
+To switch environments, keep separate copies of the template and select one
+with `--env-file`. The selected settings take precedence over shell variables.
 
-A full fractionated integration run requires matched cluster mzML, merged idXML, and cohort PSM/peptide fixtures.
+```bash
+python3 test/run-nftest.py --env-file .env-blarc test-integration-EasyPQP
+python3 test/run-nftest.py --env-file .env-pines test-integration-EasyPQP
+```
+
+NFTest writes results to `<run-root>/test-integration-EasyPQP/` and work files
+under `<run-root>/.nftest-temp/<case-id>/`. The test publishes intermediate
+PSM and peak pickles for inspection.

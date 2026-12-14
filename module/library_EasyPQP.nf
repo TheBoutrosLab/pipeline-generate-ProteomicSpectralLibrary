@@ -32,6 +32,7 @@ process library_EasyPQP {
             --out "${dataset_id}_${fraction_id}_library.tsv" \\
             --psmtsv "${psm_tsv}" \\
             --peptidetsv "${peptide_tsv}" \\
+            --rt_lowess_fraction 0 \\
             ${rtReferenceArg} \\
             ${convertedFiles}
         """
