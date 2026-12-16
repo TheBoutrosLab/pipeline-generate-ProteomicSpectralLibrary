@@ -86,7 +86,7 @@
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Outputs</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/blob/e5fc24573495156099bafc7fdbc7a81cbf6ce933/README.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/blob/22561397eca685f2fa3fc89c4b338016df408209/README.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -114,7 +114,7 @@
 </tr>
 <tr>
 <td><code>intermediate/EasyPQP/libraries/&lt;fraction_id&gt;/&lt;dataset_id&gt;_&lt;fraction_id&gt;_library.tsv</code></td>
-<td>EasyPQP library for one fraction, available as an intermediate.</td>
+<td>Validated EasyPQP library for one fraction, or <code>all</code> for a pooled run.</td>
 </tr>
 <tr>
 <td><code>intermediate/EasyPQP/libraries/&lt;fraction_id&gt;/easypqp_*_reference_run.tsv</code></td>
@@ -134,7 +134,11 @@
 </tr>
 <tr>
 <td><code>intermediate/EasyPQP/&lt;sample_name&gt;_&lt;fraction_id&gt;/&lt;input_basename&gt;_EasyPQP.idXML</code></td>
-<td>EasyPQP-compatible idXML when <code>save_intermediate_files = true</code>.</td>
+<td>Scored idXML before rank filtering when <code>save_intermediate_files = true</code>.</td>
+</tr>
+<tr>
+<td><code>intermediate/EasyPQP/&lt;sample_name&gt;_&lt;fraction_id&gt;/&lt;run&gt;_rankN.idXML</code></td>
+<td>Approved DIA candidates at original rank N when <code>save_intermediate_files = true</code>.</td>
 </tr>
 <tr>
 <td><code>intermediate/EasyPQP/&lt;sample_name&gt;_&lt;fraction_id&gt;/*.pkl</code></td>
