@@ -4,6 +4,12 @@
 fractions and one merged idXML. The pipeline builds a library for each fraction
 using the cohort PSM and peptide reports, then combines the libraries into one TSV.
 
+The original 2.4.3 fixture has ranked idXMLs and unranked reports. Set
+`EASYPQP_REPORT_DIR` to the directory containing `ecoli_dia-psm.tsv` and
+`ecoli_dia-peptides.tsv` re-exported from these same identifications with
+[validate-ProteomicPSM 2.4.5](https://github.com/TheBoutrosLab/pipeline-validate-ProteomicPSM/releases/tag/v2.4.5)
+or later. The original reports will fail the rank check.
+
 Install UCLA NFTest, PyYAML and python-dotenv in the same Python environment.
 Run from the repository root. Copy `.env-template` to `.env` and set `TEST_DATA_DIR`
 to the absolute path of the directory containing `ecoli_dia/`. The test expands

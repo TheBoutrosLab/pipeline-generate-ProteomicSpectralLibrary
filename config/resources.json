@@ -21,9 +21,23 @@
         "memory": {"strategy": "exponential", "operand": 2}
       }
     },
+    "split_idXML_by_rank": {
+      "cpus": {"min": 1, "fraction": 1.0, "max": 1},
+      "memory": {"min": "4 GB", "fraction": 1.0, "max": "4 GB"},
+      "retry_strategy": {
+        "memory": {"strategy": "exponential", "operand": 2}
+      }
+    },
     "library_EasyPQP": {
       "cpus": {"min": 4, "fraction": 1.0, "max": 4},
       "memory": {"min": "32 GB", "fraction": 1.0, "max": "32 GB"},
+      "retry_strategy": {
+        "memory": {"strategy": "exponential", "operand": 2}
+      }
+    },
+    "validate_EasyPQP_library": {
+      "cpus": {"min": 1, "fraction": 1.0, "max": 1},
+      "memory": {"min": "4 GB", "fraction": 1.0, "max": "4 GB"},
       "retry_strategy": {
         "memory": {"strategy": "exponential", "operand": 2}
       }

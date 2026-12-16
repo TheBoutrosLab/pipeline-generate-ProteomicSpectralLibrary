@@ -3,12 +3,13 @@ process library_EasyPQP {
     container params.docker_image_easypqp
 
     publishDir path: "${params.output_dir_base}/intermediate/EasyPQP/libraries/${fraction_id}",
-        mode: 'copy'
+        mode: 'copy',
+        pattern: 'easypqp_*{_reference_run.tsv,_report.pdf}'
 
     publishDir path: "${params.output_dir_base}/output/EasyPQP",
         mode: 'copy',
         enabled: !params.fractionated,
-        pattern: 'easypqp_*'
+        pattern: 'easypqp_*{_reference_run.tsv,_report.pdf}'
 
     input:
         tuple val(dataset_id), val(fraction_id), path(psm_pickles), path(peak_pickles)

@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1280 574" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;">
+<svg width="100%" height="100%" viewBox="0 0 1280 640" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;">
     <g id="Artboard1" transform="matrix(1,0,0,1,0,-76)">
-        <rect x="0" y="76" width="1280" height="574" style="fill:none;"/>
-        <g transform="matrix(1,0,0,0.844118,0,76)">
-            <rect x="0" y="0" width="1280" height="680" style="fill:white;"/>
-        </g>
+        <rect x="0" y="76" width="1280" height="640" style="fill:none;"/>
+        <rect x="0" y="76" width="1280" height="640" style="fill:white;"/>
         <g transform="matrix(1,0,0,1,50,125)">
             <text x="0px" y="0px" style="font-family:'Helvetica';font-size:13px;fill:rgb(90,130,183);">I<tspan x="3.742px 13.26px 22.061px 31.579px 39.65px " y="0px 0px 0px 0px 0px ">NPUTS</tspan></text>
         </g>
@@ -48,12 +46,12 @@
             <text x="0px" y="0px" style="font-family:'Helvetica';font-size:20px;fill:rgb(75,97,120);">no</text>
         </g>
         <g transform="matrix(1,-0,-0,1,-0,76)">
-            <path d="M1048.75,163.562L1060,172L1048.75,180.438L1048.75,163.562Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
-            <path d="M1015,87L1037,87L1037,172L1051,172" style="fill:none;fill-rule:nonzero;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
+            <path d="M1048.75,117.562L1060,126L1048.75,134.438L1048.75,117.562Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
+            <path d="M1015,87L1037,87L1037,126L1051,126" style="fill:none;fill-rule:nonzero;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
         </g>
         <g transform="matrix(1,-0,-0,1,-0,76)">
-            <path d="M1048.75,209.562L1060,218L1048.75,226.438L1048.75,209.562Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
-            <path d="M1015,299L1037,299L1037,218L1051,218" style="fill:none;fill-rule:nonzero;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
+            <path d="M1048.75,143.562L1060,152L1048.75,160.438L1048.75,143.562Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
+            <path d="M1015,299L1037,299L1037,152L1051,152" style="fill:none;fill-rule:nonzero;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
         </g>
         <g transform="matrix(1,-0,-0,1,-0,76)">
             <path d="M1160.438,251.75L1152,263L1143.562,251.75L1160.438,251.75Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
@@ -61,12 +59,6 @@
         </g>
         <path d="M1152,399L1152,417" style="fill:none;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
         <path d="M1143.562,414L1152,425L1160.438,414Z" style="fill:rgb(112,131,153);"/>
-        <g transform="matrix(1,0,0,0.417476,-3,375.572816)">
-            <g transform="matrix(1,-0,-0,2.395349,3,-717.581395)">
-                <path d="M1157.438,465.75L1149,477L1140.562,465.75L1157.438,465.75Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
-                <path d="M1149,434L1149,468" style="fill:none;fill-rule:nonzero;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
-            </g>
-        </g>
         <g transform="matrix(1,-0,-0,1,-0,76)">
             <path d="M996.25,476.438L985,468L996.25,459.562L996.25,476.438Z" style="fill:rgb(112,131,153);fill-rule:nonzero;"/>
             <path d="M1052,390L1018,390L1018,468L994,468" style="fill:none;fill-rule:nonzero;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
@@ -117,12 +109,15 @@
         <g transform="matrix(1,0,0,1,907.5,393)">
             <text x="-40.104px" y="0px" style="font-family:'Helvetica';font-size:13px;fill:rgb(82,103,125);">single fraction</text>
         </g>
-        <path d="M1245,236L1245,306C1245,314.831 1237.831,322 1229,322L1076,322C1067.169,322 1060,314.831 1060,306L1060,236C1060,227.169 1067.169,220 1076,220L1229,220C1237.831,220 1245,227.169 1245,236Z" style="fill:rgb(232,247,247);stroke:rgb(56,143,148);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;"/>
-        <g transform="matrix(1,0,0,1,1152.5,258)">
-            <text x="-93px" y="0px" style="font-family:'Helvetica';font-size:17px;fill:rgb(24,48,71);">Set idXML primary score</text>
-        </g>
-        <g transform="matrix(1,0,0,1,1152.5,283)">
-            <text x="-64px" y="0px" style="font-family:'Helvetica';font-size:13px;fill:rgb(82,103,125);">PEP or q-value · per run</text>
+        <g style="font-family:'Helvetica';text-anchor:middle;">
+            <rect x="1060" y="185" width="185" height="60" rx="16" style="fill:rgb(232,247,247);stroke:rgb(56,143,148);stroke-width:2px;"/>
+            <text x="1152.5" y="212" style="font-size:17px;fill:rgb(24,48,71);">Set primary score</text>
+            <text x="1152.5" y="233" style="font-size:13px;fill:rgb(82,103,125);">PEP or q-value</text>
+            <path d="M1152,246V254" style="fill:none;stroke:rgb(112,131,153);stroke-width:2.5px;"/>
+            <path d="M1143.562,251L1152,262L1160.438,251Z" style="fill:rgb(112,131,153);"/>
+            <rect x="1060" y="262" width="185" height="60" rx="16" style="fill:rgb(232,247,247);stroke:rgb(56,143,148);stroke-width:2px;"/>
+            <text x="1152.5" y="289" style="font-size:17px;fill:rgb(24,48,71);">Split idXML by rank</text>
+            <text x="1152.5" y="310" style="font-size:13px;fill:rgb(82,103,125);">DIA ranks in psm.tsv</text>
         </g>
         <path d="M1245,355L1245,383C1245,391.831 1237.831,399 1229,399L1076,399C1067.169,399 1060,391.831 1060,383L1060,355C1060,346.169 1067.169,339 1076,339L1229,339C1237.831,339 1245,346.169 1245,355Z" style="fill:rgb(232,247,247);stroke:rgb(56,143,148);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;"/>
         <g transform="matrix(1,0,0,1,1152.5,367)">
@@ -159,12 +154,17 @@
         <g transform="matrix(1,0,0,1,877.5,568)">
             <text x="-67px" y="0px" style="font-family:'Helvetica';font-size:13px;fill:rgb(82,103,125);">one library per fraction</text>
         </g>
-        <path d="M1245,571L1245,617C1245,625.831 1237.831,633 1229,633L1068,633C1059.169,633 1052,625.831 1052,617L1052,571C1052,562.169 1059.169,555 1068,555L1229,555C1237.831,555 1245,562.169 1245,571Z" style="fill:rgb(237,247,242);stroke:rgb(78,154,114);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;"/>
-        <g transform="matrix(1,0,0,1,1148.5,593)">
-            <text x="-74px" y="0px" style="font-family:'Helvetica';font-size:18px;fill:rgb(24,48,71);">Combined library</text>
+        <g id="validate-library">
+            <path d="M878,583V603 M537,583V650H761 M985,650H1043" fill="none" stroke="rgb(112,131,153)" stroke-width="2.5"/>
+            <path d="M869.562,600L878,611L886.438,600Z M759,641.562L770,650L759,658.438Z M1041,641.562L1052,650L1041,658.438Z" fill="rgb(112,131,153)"/>
+            <rect x="770" y="611" width="215" height="78" rx="16" fill="rgb(232,247,247)" stroke="rgb(56,143,148)" stroke-width="2"/>
+            <text x="877.5" y="647" text-anchor="middle" font-family="Helvetica" font-size="18" fill="rgb(24,48,71)">Validate library</text>
+            <text x="877.5" y="671" text-anchor="middle" font-family="Helvetica" font-size="13" fill="rgb(82,103,125)">Peptides and protein IDs</text>
         </g>
-        <g transform="matrix(1,0,0,1,1148.5,618)">
-            <text x="-65px" y="0px" style="font-family:'Helvetica';font-size:13px;fill:rgb(82,103,125);">fraction_id · TSV + SHA-512</text>
+        <g id="combined-library">
+            <rect x="1052" y="611" width="193" height="78" rx="16" fill="rgb(237,247,242)" stroke="rgb(78,154,114)" stroke-width="2"/>
+            <text x="1148.5" y="647" text-anchor="middle" font-family="Helvetica" font-size="18" fill="rgb(24,48,71)">Combined library</text>
+            <text x="1148.5" y="671" text-anchor="middle" font-family="Helvetica" font-size="13" fill="rgb(82,103,125)">TSV + SHA-512</text>
         </g>
     </g>
 </svg>
