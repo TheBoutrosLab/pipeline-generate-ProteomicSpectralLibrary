@@ -4,6 +4,8 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-15
+
 ### Fixed
 
 - Restrict DIA peak extraction to approved MSFragger ranks and reject library entries with missing protein IDs or unapproved peptides (#24).
@@ -65,4 +67,5 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 [1.1.1]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.1.0...v1.1.1
 [1.2.0]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.1.1...v1.2.0
 [1.2.1]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.0...v1.2.1
-[unreleased]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.1...HEAD
+[1.2.2]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.1...v1.2.2
+[unreleased]: https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/compare/v1.2.2...HEAD
