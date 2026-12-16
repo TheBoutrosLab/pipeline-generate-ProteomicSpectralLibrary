@@ -8,22 +8,25 @@ process convert_EasyPQP {
         pattern: '*pkl'
 
     input:
-        tuple val(sample_name), val(fraction_id), path(id_file), path(mzml)
+        tuple val(sample_name), val(fraction_id), path(id_files), path(mzml)
 
     output:
         tuple val(sample_name), val(fraction_id),
-            path("${mzml.baseName.replaceFirst(/_(?:un)?calibrated$/, '')}.psmpkl"),
-            path("${mzml.baseName.replaceFirst(/_(?:un)?calibrated$/, '')}.peakpkl"),
+            path("${mzml.baseName}.psmpkl"),
+            path("${mzml.baseName}.peakpkl"),
             emit: converted
 
     script:
-        def spectra_name = mzml.baseName.replaceFirst(/_(?:un)?calibrated$/, '')
+        // EasyPQP expects one Python list literal for all ranks of this acquisition.
+        def files = id_files instanceof List ? id_files : [id_files]
+        def inputs = groovy.json.JsonOutput.toJson(files.collect { it.name }.sort())
+            .replace("'", "'\"'\"'")
         """
         set -euo pipefail
         easypqp convert \\
-            --pepxml "${id_file}" \\
+            --pepxml '${inputs}' \\
             --spectra "${mzml}" \\
-            --psms "${spectra_name}.psmpkl" \\
-            --peaks "${spectra_name}.peakpkl"
+            --psms "${mzml.baseName}.psmpkl" \\
+            --peaks "${mzml.baseName}.peakpkl"
         """
 }

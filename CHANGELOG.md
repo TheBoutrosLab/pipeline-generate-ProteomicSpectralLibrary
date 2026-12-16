@@ -4,6 +4,10 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 
 ## [Unreleased]
 
+### Fixed
+
+- Restrict DIA peak extraction to approved MSFragger ranks and reject library entries with missing protein IDs or unapproved peptides (#24).
+
 ## [1.2.1] - 2026-12-14
 
 ### Changed

@@ -4,8 +4,10 @@ nextflow.enable.dsl = 2
 
 include { convert_EasyPQP } from './module/convert_EasyPQP.nf'
 include { library_EasyPQP } from './module/library_EasyPQP.nf'
+include { validate_EasyPQP_library } from './module/validate_EasyPQP_library.nf'
 include { split_idXML } from './module/split_idXML.nf'
 include { set_EasyPQP_idXML_score } from './module/set_EasyPQP_idXML_score.nf'
+include { split_idXML_by_rank } from './module/split_idXML_by_rank.nf'
 include { combine_FractionSpectralLibrary } from './module/combine_FractionSpectralLibrary.nf'
 
 /** Read one merged idXML per biological sample. */
@@ -173,8 +175,10 @@ workflow {
                 idxml, fractions[0].mzml)
         }
     }
+    psmReport = file(params.psm_tsv, checkIfExists: true)
     set_EasyPQP_idXML_score(pairedFractions)
-    convert_EasyPQP(set_EasyPQP_idXML_score.out.prepared)
+    split_idXML_by_rank(set_EasyPQP_idXML_score.out.prepared, psmReport)
+    convert_EasyPQP(split_idXML_by_rank.out.prepared)
 
     converted = convert_EasyPQP.out.converted.collect(flat: false)
     if (params.fractionated) {
@@ -196,9 +200,11 @@ workflow {
     }
 
     rtReference = params.containsKey('rt_reference') ? file(params.rt_reference, checkIfExists: true) : []
-    library_EasyPQP(convertedByFraction, file(params.psm_tsv), file(params.peptide_tsv), rtReference)
+    peptideReport = file(params.peptide_tsv, checkIfExists: true)
+    library_EasyPQP(convertedByFraction, psmReport, peptideReport, rtReference)
+    validate_EasyPQP_library(library_EasyPQP.out.library, peptideReport)
 
-    fractionLibraries = library_EasyPQP.out.library
+    fractionLibraries = validate_EasyPQP_library.out.library
         .collect(flat: false)
         .map { rows ->
             def ordered = rows.sort { left, right -> left[0] <=> right[0] }
