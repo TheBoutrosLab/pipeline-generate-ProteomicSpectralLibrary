@@ -4,6 +4,10 @@ All notable changes to the generate-ProteomicSpectralLibrary pipeline are record
 
 ## [Unreleased]
 
+### Changed
+
+- Update release action to use GitHub App
+
 ## [1.2.2] - 2026-12-15
 
 ### Fixed
